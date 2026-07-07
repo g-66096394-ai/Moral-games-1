@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品德小达人 - 三年级道德教育互动游戏</title>
+<style>
+  :root {
+    --yellow: #FFD93D;
+    --blue: #6BCBEF;
+    --pink: #FF6B6B;
+    --green: #95E1A3;
+    --orange: #FFA94D;
+    --purple: #C5A3FF;
+    --cream: #FFF8E7;
+    --red: #FF4757;
+    --dark: #2D2D2D;
+    --shadow: 0 6px 0 rgba(0,0,0,0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Microsoft YaHei', '微软雅黑', cursive, sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  .animated-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .bg-shape {
+    position: absolute; border-radius: 50%; opacity: 0.13;
+    animation: floatShape 15s infinite ease-in-out;
+  }
+  @keyframes floatShape {
+    0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-30px) rotate(90deg) scale(1.1); }
+    50% { transform: translateY(-60px) rotate(180deg) scale(0.9); }
+    75% { transform: translateY(-30px) rotate(270deg) scale(1.05); }
+  }
+  .main-content {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px 40px;
+  }
+  /* === SCREENS === */
+  .screen { width: 100%; max-width: 760px; display: none; animation: fadeSlideIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* === WELCOME === */
+  .welcome-mascot {
+    font-size: 80px; text-align: center; margin-bottom: 4px;
+    animation: bounce 1.2s infinite ease-in-out;
+    display: block;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-18px) scale(1.08); }
+  }
+  .speech-bubble {
+    background: white; border: 3px solid var(--yellow);
+    border-radius: 20px; padding: 10px 20px;
+    text-align: center; font-size: 15px; color: #555;
+    margin: 0 auto 10px; max-width: 300px; position: relative;
+    box-shadow: 0 4px 0 rgba(255,217,61,0.5);
+  }
+  .speech-bubble::after {
+    content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    border: 8px solid transparent; border-bottom-color: var(--yellow);
+  }
+  .main-title {
+    font-size: clamp(36px, 8vw, 58px);
+    text-align: center;
+    color: var(--yellow);
+    -webkit-text-stroke: 3px #e63946;
+    text-shadow: 4px 4px 0 #e63946, 6px 6px 0 rgba(0,0,0,0.15);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .subtitle-badge {
+    background: linear-gradient(135deg, var(--blue), #4fa8d8);
+    color: white; border-radius: 50px; padding: 8px 28px;
+    font-size: 15px; display: inline-block; margin: 0 auto 20px;
+    box-shadow: 0 4px 0 rgba(79,168,216,0.5);
+    letter-spacing: 2px;
+  }
+  .desc-box {
+    background: white; border: 3px dashed var(--yellow);
+    border-radius: 20px; padding: 18px 24px;
+    margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  }
+  .desc-box h3 { color: var(--orange); font-size: 15px; margin-bottom: 10px; }
+  .value-list { list-style: none; }
+  .value-list li {
+    padding: 5px 0; font-size: 14px; color: #444;
+    border-bottom: 1px dashed #eee; display: flex; align-items: center; gap: 8px;
+  }
+  .value-list li:last-child { border-bottom: none; }
+  .note-text { text-align: center; color: #888; font-size: 13px; margin-bottom: 20px; }
+  .btn {
+    display: inline-block; padding: 14px 36px;
+    border: none; border-radius: 50px; font-size: 18px;
+    font-family: inherit; cursor: pointer; font-weight: bold;
+    transition: transform 0.1s, box-shadow 0.1s;
+    letter-spacing: 1px;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: none !important; }
+  .btn-yellow { background: var(--yellow); color: var(--dark); box-shadow: 0 6px 0 #c8a800; }
+  .btn-blue { background: var(--blue); color: white; box-shadow: 0 6px 0 #3a9ec7; }
+  .btn-green { background: var(--green); color: #1a5c2a; box-shadow: 0 6px 0 #5ab36a; }
+  .btn-pink { background: var(--pink); color: white; box-shadow: 0 6px 0 #c83a3a; }
+  .btn-orange { background: var(--orange); color: white; box-shadow: 0 6px 0 #c96b00; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); }
+  .center { text-align: center; }
+  /* === MAP === */
+  .map-header { text-align: center; margin-bottom: 16px; }
+  .map-title { font-size: clamp(22px,5vw,32px); color: var(--dark); margin-bottom: 10px; }
+  .stats-bar {
+    background: white; border: 3px solid var(--yellow);
+    border-radius: 50px; padding: 10px 24px;
+    display: inline-flex; gap: 20px; font-size: 14px;
+    box-shadow: 0 4px 0 rgba(255,217,61,0.4);
+    flex-wrap: wrap; justify-content: center;
+  }
+  .stat-item { color: #555; font-weight: bold; }
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 20px;
+  }
+  .level-card {
+    background: white; border: 4px solid var(--yellow);
+    border-radius: 20px; padding: 18px 16px;
+    box-shadow: 5px 5px 0 rgba(255,200,0,0.35);
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    position: relative; overflow: hidden;
+  }
+  .level-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 rgba(255,200,0,0.35); }
+  .level-card.completed { border-color: var(--green); box-shadow: 5px 5px 0 rgba(100,200,100,0.35); }
+  .level-card.completed:hover { box-shadow: 8px 8px 0 rgba(100,200,100,0.35); }
+  .card-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--green); color: white;
+    border-radius: 50%; width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold;
+  }
+  .level-num-badge {
+    background: var(--red); color: white;
+    border-radius: 50%; width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold; margin-right: 8px;
+    vertical-align: middle; flex-shrink: 0;
+  }
+  .level-icon { font-size: 36px; text-align: center; margin: 8px 0; }
+  .level-name { font-size: 17px; font-weight: bold; color: var(--dark); margin-bottom: 4px; }
+  .level-desc { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .stars-row { display: flex; gap: 5px; }
+  .star { font-size: 22px; display: inline-block; }
+  .star.earned { filter: none; animation: none; }
+  .star.unearned { filter: grayscale(1); opacity: 0.35; }
+  @keyframes spinStar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(720deg); }
+  }
+  .star.spin { animation: spinStar 0.8s ease; }
+  /* === GAME === */
+  .game-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+  }
+  .q-badge {
+    background: var(--orange); color: white;
+    border-radius: 50px; padding: 8px 20px; font-size: 15px;
+    font-weight: bold; box-shadow: 0 4px 0 #a05a00;
+  }
+  .progress-bar-wrap {
+    flex: 1; min-width: 120px; height: 16px;
+    background: #eee; border-radius: 50px; overflow: hidden;
+    margin: 0 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 50px;
+    background: linear-gradient(90deg, var(--yellow), var(--orange));
+    transition: width 0.5s ease;
+    position: relative; overflow: hidden;
+  }
+  .progress-bar-fill::after {
+    content: ''; position: absolute; top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shine 2s infinite;
+  }
+  @keyframes shine {
+    0% { left: -60%; } 100% { left: 130%; }
+  }
+  .btn-back {
+    background: rgba(255,255,255,0.8); border: 2px solid #ddd;
+    border-radius: 50px; padding: 7px 16px; font-size: 13px;
+    cursor: pointer; font-family: inherit; color: #666;
+    transition: all 0.15s;
+  }
+  .btn-back:hover { background: white; border-color: var(--blue); color: var(--blue); }
+  .scene-card {
+    background: white; border: 4px solid var(--yellow);
+    border-radius: 24px; padding: 22px 20px;
+    box-shadow: 6px 6px 0 rgba(255,200,0,0.3);
+    margin-bottom: 16px;
+  }
+  .value-tag {
+    display: inline-block; padding: 5px 16px;
+    border-radius: 50px; font-size: 13px; font-weight: bold;
+    color: white; margin-bottom: 12px;
+  }
+  .scene-emoji { font-size: 60px; text-align: center; margin: 10px 0; display: block; }
+  .question-title { font-size: 18px; font-weight: bold; color: var(--dark); margin-bottom: 10px; }
+  .scenario-box {
+    background: #fffbe6; border: 2px dashed var(--yellow);
+    border-radius: 14px; padding: 12px 16px;
+    font-size: 14px; color: #555; line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: white; border: 3px solid var(--blue);
+    border-radius: 16px; padding: 13px 16px;
+    cursor: pointer; font-family: inherit; font-size: 14px;
+    text-align: left; transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    box-shadow: 3px 3px 0 rgba(107,203,239,0.3);
+    color: var(--dark); line-height: 1.5;
+  }
+  .choice-btn:hover:not(:disabled) { transform: translateX(5px); border-color: var(--orange); }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.correct { background: #d4f5dd; border-color: #2ecc71; box-shadow: 3px 3px 0 rgba(46,204,113,0.3); }
+  .choice-btn.wrong { background: #ffd5d5; border-color: var(--red); box-shadow: 3px 3px 0 rgba(255,71,87,0.3); animation: shake 0.5s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .choice-btn.pulse { animation: pulse 0.5s; }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  .choice-label {
+    background: var(--blue); color: white;
+    border-radius: 50%; width: 26px; height: 26px; min-width: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: bold;
+  }
+  .choice-btn.correct .choice-label { background: #2ecc71; }
+  .choice-btn.wrong .choice-label { background: var(--red); }
+  /* === MODAL === */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; animation: fadeIn 0.3s;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box {
+    background: white; border-radius: 28px; padding: 28px 24px;
+    max-width: 440px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalPop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    text-align: center;
+  }
+  @keyframes modalPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-emoji { font-size: 64px; margin-bottom: 8px; display: block; }
+  .modal-title { font-size: 26px; font-weight: bold; margin-bottom: 12px; }
+  .modal-title.correct-title { color: #2ecc71; }
+  .modal-title.wrong-title { color: var(--orange); }
+  .modal-feedback {
+    background: #fffbe6; border: 3px solid var(--yellow);
+    border-radius: 16px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.8; color: #444;
+    margin-bottom: 20px; text-align: left;
+  }
+  /* === LEVEL COMPLETE === */
+  .lc-stars { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
+  .lc-star { font-size: 44px; }
+  .lc-score { font-size: 52px; font-weight: bold; color: var(--orange); margin: 4px 0; }
+  .lc-msg {
+    background: #fffbe6; border: 3px solid var(--yellow);
+    border-radius: 16px; padding: 12px 16px;
+    font-size: 15px; color: #555; margin-bottom: 20px;
+  }
+  /* === RESULT === */
+  .result-big-emoji { font-size: 80px; text-align: center; display: block; margin-bottom: 8px; animation: bounce 1.5s infinite; }
+  .result-title { font-size: clamp(24px,6vw,38px); font-weight: bold; text-align: center; color: var(--dark); margin-bottom: 6px; }
+  .result-score { text-align: center; font-size: 18px; color: #666; margin-bottom: 20px; }
+  .badges-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }
+  .badge-card {
+    background: white; border: 3px solid #ddd;
+    border-radius: 18px; padding: 14px 10px; text-align: center;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+  }
+  .badge-card.earned {
+    background: linear-gradient(135deg, #fffbe0, #fff3a0);
+    border-color: var(--yellow);
+    box-shadow: 3px 3px 0 rgba(255,200,0,0.35);
+    transform: scale(1.02);
+  }
+  .badge-card.unearned { filter: grayscale(1); opacity: 0.45; }
+  .badge-icon { font-size: 34px; margin-bottom: 6px; }
+  .badge-name { font-size: 12px; color: #555; margin-bottom: 6px; font-weight: bold; }
+  .badge-stars { display: flex; gap: 3px; justify-content: center; font-size: 16px; }
+  .result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  /* === CONFETTI === */
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px;
+    top: -20px; z-index: 200; pointer-events: none;
+    animation: confettiFall linear forwards;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+  }
+  /* === RESPONSIVE === */
+  @media (max-width: 480px) {
+    .levels-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 10px; }
+    .main-title { -webkit-text-stroke: 2px #e63946; }
+    .badges-grid { grid-template-columns: repeat(3,1fr); }
+  }
+  .hidden { display: none !important; }
+  .mt12 { margin-top: 12px; }
+  .mt20 { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg" id="animBg"></div>
+
+<!-- Confetti Container -->
+<div id="confettiContainer"></div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- WELCOME SCREEN -->
+  <div class="screen active" id="screenWelcome">
+    <span class="welcome-mascot">&#x1F43B;</span>
+    <div class="speech-bubble">你好小朋友！我来考考你！</div>
+    <h1 class="main-title">&#x54C1;&#x5FB7;&#x5C0F;&#x8FBE;&#x4EBA;</h1>
+    <div class="center"><span class="subtitle-badge">三年级道德教育互动游戏</span></div>
+    <div class="desc-box mt12">
+      <h3>&#x1F31F; 本游戏包含 5 大品德主题：</h3>
+      <ul class="value-list">
+        <li><span>&#x2764;&#xFE0F;</span> 第一关：诚实守信</li>
+        <li><span>&#x1F49B;</span> 第二关：尊老爱幼</li>
+        <li><span>&#x1F49A;</span> 第三关：拾金不昧</li>
+        <li><span>&#x1F499;</span> 第四关：团结友爱</li>
+        <li><span>&#x1F49C;</span> 第五关：宽容大度</li>
+      </ul>
+    </div>
+    <p class="note-text">你将走进 5 个生活小故事，每个故事都有 3 个小问题</p>
+    <div class="center">
+      <button class="btn btn-yellow" onclick="showMap()">&#x1F680; 开始游戏</button>
+    </div>
+  </div>
+
+  <!-- MAP SCREEN -->
+  <div class="screen" id="screenMap">
+    <div class="map-header">
+      <h2 class="map-title">&#x1F5FA;&#xFE0F; 品德成长地图</h2>
+      <div class="stats-bar">
+        <span class="stat-item" id="statStars">&#x2B50; 已获得 0 颗星</span>
+        <span class="stat-item" id="statLevels">&#x1F3C6; 完成 0 / 5 个关卡</span>
+      </div>
+    </div>
+    <div class="levels-grid" id="levelsGrid"></div>
+    <div class="center">
+      <button class="btn btn-yellow hidden" id="btnViewResult" onclick="showResult()">&#x1F3C6; 查看我的成绩</button>
+    </div>
+    <div class="center mt12">
+      <button class="btn-back" onclick="showWelcome()">&#x1F3E0; 返回首页</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="screen" id="screenGame">
+    <div class="game-header">
+      <span class="q-badge" id="qBadge">&#x1F4DD; 第 1 / 3 题</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <button class="btn-back" onclick="showMap()">&#x1F519; 返回地图</button>
+    </div>
+    <div class="scene-card" id="sceneCard">
+      <span class="value-tag" id="valueTag"></span>
+      <span class="scene-emoji" id="sceneEmoji"></span>
+      <div class="question-title" id="questionTitle"></div>
+      <div class="scenario-box" id="scenarioBox"></div>
+      <div class="choices" id="choicesContainer"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="screenResult">
+    <span class="result-big-emoji" id="resultEmoji">&#x1F3C6;</span>
+    <div class="result-title" id="resultTitle">品德小标兵！</div>
+    <div class="result-score" id="resultScore">你一共获得了 15 / 15 颗星</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+    <div class="result-btns">
+      <button class="btn btn-green" onclick="restartGame()">&#x1F504; 再玩一次</button>
+      <button class="btn btn-pink" onclick="showWelcome()">&#x1F3E0; 返回首页</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div class="modal-overlay hidden" id="feedbackModal">
+  <div class="modal-box">
+    <span class="modal-emoji" id="feedbackEmoji"></span>
+    <div class="modal-title" id="feedbackTitle"></div>
+    <div class="modal-feedback" id="feedbackText"></div>
+    <button class="btn btn-blue" id="feedbackNextBtn" onclick="nextQuestion()">&#x27A1;&#xFE0F; 下一题</button>
+  </div>
+</div>
+
+<!-- LEVEL COMPLETE MODAL -->
+<div class="modal-overlay hidden" id="levelCompleteModal">
+  <div class="modal-box">
+    <span class="modal-emoji">&#x1F38A;</span>
+    <div class="modal-title" style="color:var(--orange)">关卡完成！</div>
+    <div class="lc-score" id="lcScore">3 / 3</div>
+    <div style="color:#888;font-size:13px;margin-bottom:8px">本关获得颗星</div>
+    <div class="lc-stars" id="lcStars"></div>
+    <div class="lc-msg" id="lcMsg"></div>
+    <button class="btn btn-blue" onclick="returnToMap()">&#x1F5FA;&#xFE0F; 返回地图</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const LEVELS = [
+  {
+    id: 0,
+    name: '诚实守信',
+    icon: '&#x1F4DD;',
+    color: '#FF4757',
+    tagColor: '#FF4757',
+    desc: '做一个诚实守信的好孩子',
+    questions: [
+      {
+        emoji: '&#x270D;&#xFE0F;',
+        title: '考试的诱惑',
+        scenario: '今天数学考试，有一道题你不会做。你抬头的时候，不小心看到了同桌小明的答案。你该怎么办呢？',
+        choices: [
+          { label: 'A', text: '偷偷抄下来，反正老师不知道。', correct: false, feedback: '抄同学的答案是不诚实的行为哦。就算这次考了高分，也是不属于自己的成绩。诚实面对不会的题目，下次努力学会才是真正的进步！' },
+          { label: 'B', text: '把眼神移开，认真想一想，实在不会就空着。', correct: true, feedback: '太棒了！你选择了诚实！考试是检验自己学到了多少，空着不会的题目，让老师了解你的真实水平，才能帮你更好地进步。你真是个诚实的好孩子！' },
+          { label: 'C', text: '把答案告诉旁边其他同学，一起抄。', correct: false, feedback: '把看到的答案传给别人，这样大家都不诚实了。考试要靠自己的努力，诚实作答才是对自己和老师最好的尊重！' }
+        ]
+      },
+      {
+        emoji: '&#x1F3FA;',
+        title: '打碎花瓶',
+        scenario: '放学回家，你不小心碰倒了妈妈最喜欢的花瓶，花瓶摔碎了。妈妈快下班回来了，你很害怕。',
+        choices: [
+          { label: 'A', text: '把碎片藏起来，假装什么都没发生。', correct: false, feedback: '藏起碎片不能解决问题，妈妈发现后会更伤心。勇敢承认错误，妈妈虽然会难过，但会更欣赏你的诚实！犯了错不可怕，不承认才是真正的问题。' },
+          { label: 'B', text: '把碎片推到猫咪旁边，说是猫打碎的。', correct: false, feedback: '把错误推给猫咪是不诚实的行为，还冤枉了小猫咪哦！说谎会让妈妈失去对你的信任。勇敢说出真相，才是真正的好孩子！' },
+          { label: 'C', text: '先把碎片收拾好，等妈妈回来主动告诉她，并道歉。', correct: true, feedback: '你真勇敢！主动向妈妈承认错误，这需要很大的勇气。妈妈会因为你的诚实而感到骄傲。知错能改，善莫大焉，你是一个有担当的好孩子！' }
+        ]
+      },
+      {
+        emoji: '&#x1F4C3;',
+        title: '少给了分数',
+        scenario: '老师发还语文试卷，你检查后发现老师把你一道对的题算错了，少给了5分。你的真实成绩应该是95分。',
+        choices: [
+          { label: 'A', text: '不说，反正少给了分自己也没关系。', correct: false, feedback: '沉默有时也是不诚实的一种哦。老师批改有疏漏是正常的，主动告诉老师是对老师的尊重，也是对自己成绩的负责！' },
+          { label: 'B', text: '举手告诉老师，请老师帮忙重新核对。', correct: true, feedback: '非常棒！你诚实地告诉老师，这体现了你的诚信品德。无论是多了分还是少了分，都应该如实告诉老师。你这种诚实守信的精神值得大家学习！' },
+          { label: 'C', text: '到处和同学说自己其实考了95分，让大家羡慕你。', correct: false, feedback: '没有经过老师确认就到处宣扬，这不太好哦。正确的做法是先告诉老师，请老师核实，而不是自己宣扬。诚实是先做事，再说话！' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 1,
+    name: '尊老爱幼',
+    icon: '&#x1F91D;',
+    color: '#6BCBEF',
+    tagColor: '#2196F3',
+    desc: '关爱老人和小朋友',
+    questions: [
+      {
+        emoji: '&#x1F68C;',
+        title: '公交车上的座位',
+        scenario: '放学坐公交车回家，你好不容易抢到了最后一个座位。这时，一位白发苍苍的老奶奶上车了，她站在你旁边，走路有些不稳。',
+        choices: [
+          { label: 'A', text: '继续坐着，假装没看见，低头玩书包。', correct: false, feedback: '老奶奶年纪大了，站着很辛苦，也容易摔倒。把座位让给有需要的人，是中华民族的传统美德哦！下次看到这种情况，勇敢站起来吧！' },
+          { label: 'B', text: '立刻站起来，微笑着说："奶奶，您请坐！"', correct: true, feedback: '你真棒！主动让座给老奶奶，展现了尊老爱幼的好品德！你的一个小小举动，让老奶奶感受到了温暖。这种善良会让周围的人都感到快乐！' },
+          { label: 'C', text: '站起来让座，还扶老奶奶慢慢坐下，问她去哪里。', correct: true, feedback: '太贴心了！你不仅让座，还细心地扶奶奶坐下，关心她的需要。这种体贴入微的关爱精神，真的非常了不起！你是同学们学习的榜样！' }
+        ]
+      },
+      {
+        emoji: '&#x1F62D;',
+        title: '哭泣的小朋友',
+        scenario: '周末在公园玩，你看到一个比你小的小朋友摔倒了，膝盖擦破了皮，在哇哇大哭，附近没看到他的家长。',
+        choices: [
+          { label: 'A', text: '走过去安慰他，帮他检查伤口，陪他找家长。', correct: true, feedback: '你真有爱心！小朋友受伤了，你第一时间去帮助他，这种爱护小朋友的精神太棒了！帮助比自己小的孩子，是成长的重要一步，你做到了！' },
+          { label: 'B', text: '大声喊："有小朋友受伤了！"帮他找大人来处理。', correct: true, feedback: '很机智！当自己不确定怎么处理时，呼叫大人是非常明智的做法。你没有袖手旁观，而是积极帮忙找大人，你的爱心和机灵都值得表扬！' },
+          { label: 'C', text: '觉得和自己没关系，继续玩耍。', correct: false, feedback: '看到有人受伤而不管，这不是我们应该做的哦。爱护比我们小的孩子，是每一个哥哥姐姐的责任。下次遇到这种情况，鼓起勇气去帮帮他吧！' }
+        ]
+      },
+      {
+        emoji: '&#x1F6B6;',
+        title: '上楼梯的老爷爷',
+        scenario: '在楼道里，你看到邻居李爷爷手里提着很多东西，走楼梯走得非常慢，喘着粗气，还有点摇摇晃晃。',
+        choices: [
+          { label: 'A', text: '走过去说："李爷爷，我来帮您拿东西！"轻轻扶着他上楼。', correct: true, feedback: '你太有孝心了！主动帮助老爷爷，还懂得扶着他，非常细心周到。这种关爱老人的好品德，会让你成为一个受大家喜爱的好孩子！' },
+          { label: 'B', text: '一把抢过东西，拉着爷爷快点走，帮他快点上去。', correct: false, feedback: '帮忙的心是好的，但老爷爷腿脚不方便，拉着他快走容易让他摔倒哦！帮助老人要轻柔、耐心，慢慢来才是真正的关爱！' },
+          { label: 'C', text: '想帮又有点不好意思，在旁边犹豫。', correct: false, feedback: '帮助老人是非常光荣的事，不需要害羞哦！下次看到老人需要帮助，鼓起勇气走上去，你会发现帮助别人让自己也很快乐！' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: '拾金不昧',
+    icon: '&#x1F4B0;',
+    color: '#FFA94D',
+    tagColor: '#E67E00',
+    desc: '捡到东西要归还',
+    questions: [
+      {
+        emoji: '&#x1F45B;',
+        title: '路上的钱包',
+        scenario: '放学路上，你在地上发现了一个鼓鼓的钱包，里面有200元现金和几张卡。路上人来人往，你不知道是谁的。',
+        choices: [
+          { label: 'A', text: '悄悄把钱包放进书包里，这是意外之财。', correct: false, feedback: '那200元是别人辛苦挣来的，拿走它们，失主会非常着急。占有不属于自己的东西，会让自己心里也不安。诚实拾金不昧，才能让自己问心无愧！' },
+          { label: 'B', text: '站在原地等一等，看看有没有人回来找。', correct: true, feedback: '你很有爱心！等待失主是一个好办法。如果等了一会儿没人来，再想其他办法，比如交给附近的商店或警察。你的拾金不昧精神值得表扬！' },
+          { label: 'C', text: '把钱包交给附近的警察叔叔，请警察帮忙找失主。', correct: true, feedback: '太棒了！把钱包交给警察叔叔是最安全的做法！警察有办法帮失主找回钱包。你展现了拾金不昧的高尚品德，是我们大家的好榜样！' }
+        ]
+      },
+      {
+        emoji: '&#x1F9F8;',
+        title: '操场上的玩具',
+        scenario: '体育课后，你在操场角落发现了一个漂亮的小玩具车，看起来是小朋友的，但周围没有人，你非常喜欢这个玩具。',
+        choices: [
+          { label: 'A', text: '把玩具带回家，没人看见就行了。', correct: false, feedback: '那是别的小朋友的心爱玩具，他一定很着急找。我们喜欢的东西，如果是别人的就不能拿走。失去心爱玩具的感觉很难过，我们不能让别人也难过哦！' },
+          { label: 'B', text: '把玩具交到学校广播站，请广播寻找失主。', correct: true, feedback: '太聪明了！通过广播寻找失主是个好主意，全校小朋友都能听到，失主很快就能找回自己的玩具。你的做法既聪明又有爱心，真棒！' },
+          { label: 'C', text: '把玩具放在显眼的地方，在旁边贴个纸条"此物有失主"。', correct: true, feedback: '这个方法很有创意！你动了脑筋帮助失主，把玩具放在显眼处还留纸条，失主看到会非常感谢你。你不仅诚实，还很有智慧！' }
+        ]
+      },
+      {
+        emoji: '&#x270F;&#xFE0F;',
+        title: '地上的铅笔',
+        scenario: '下课后教室里没什么人，你发现同学小华的铅笔掉在地上。小华去上厕所了，铅笔还在地上躺着。',
+        choices: [
+          { label: 'A', text: '把铅笔捡起来放在小华的桌上，等他回来。', correct: true, feedback: '你真细心又善良！帮同学捡起铅笔放好，这个小小的举动体现了你对同学的关心。别人的东西不会因为没人看见就可以拿走，你做得非常好！' },
+          { label: 'B', text: '反正是小东西，顺手带回家，他不会在意的。', correct: false, feedback: '就算是小东西，也是属于小华的。也许那是他最常用的铅笔呢！尊重别人的物品，从小事做起，才是真正的拾金不昧！' },
+          { label: 'C', text: '不关自己的事，走开就好了。', correct: false, feedback: '同学的东西掉在地上，如果我们都不管，铅笔可能会被踩断或者找不到了。帮同学捡起来是举手之劳，也是同学之间互相关爱的体现！' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: '团结友爱',
+    icon: '&#x1F91D;',
+    color: '#95E1A3',
+    tagColor: '#27AE60',
+    desc: '团结同学互相帮助',
+    questions: [
+      {
+        emoji: '&#x1FA79;',
+        title: '受伤的小明',
+        scenario: '体育课跑步时，同学小明不小心摔倒了，膝盖摔破了，正坐在地上流血，脸都白了，周围有些同学在看。',
+        choices: [
+          { label: 'A', text: '赶紧扶起小明，陪他去找体育老师或校医。', correct: true, feedback: '你做得太好了！同学受伤第一时间去帮他，还懂得找老师处理伤口，这才是真正的好朋友！你的关心让小明在痛苦中感受到了温暖，谢谢你！' },
+          { label: 'B', text: '和其他人一起站着看，反正有别人会管的。', correct: false, feedback: '当同学受伤时，我们不应该只是旁观哦。"总有别人会管"的想法会让受伤的同学等不到帮助。友爱就是在别人需要的时候，勇敢地伸出援手！' },
+          { label: 'C', text: '嘲笑小明跑步姿势不好，跑得太慢才摔倒。', correct: false, feedback: '嘲笑受伤的同学是非常不友好的行为，会深深伤害小明的心。换位思考，如果你摔倒了别人嘲笑你，你会怎么感受？团结友爱，从不嘲笑同学开始！' }
+        ]
+      },
+      {
+        emoji: '&#x1F4DA;',
+        title: '不会做作业的小红',
+        scenario: '小组讨论作业时，小红一直皱眉头，快要哭了，她说她有一道题完全不懂怎么做。',
+        choices: [
+          { label: 'A', text: '耐心地给小红讲解思路，帮她理解这道题。', correct: true, feedback: '你真的很有爱心！耐心帮助同学理解难题，不只是给答案，而是教她方法，这才是真正的帮助。你们一起进步，这就是团结友爱的力量！' },
+          { label: 'B', text: '自己做自己的，小红的事不关我的事。', correct: false, feedback: '同学遇到困难时，如果我们都袖手旁观，小红会更难过也学不会。团结友爱就是要互帮互助，帮助同学理解知识，对你自己的学习也有帮助哦！' },
+          { label: 'C', text: '把自己的答案抄给小红，让她快点完成。', correct: false, feedback: '直接把答案给小红，她下次还是不会做。授人以鱼不如授人以渔！真正的帮助是帮她学会方法，而不只是帮她完成作业！' }
+        ]
+      },
+      {
+        emoji: '&#x1F9CD;',
+        title: '新来的同学',
+        scenario: '班级来了一位新同学，他叫小杰，刚转学来，不认识任何人，一个人静静地坐在角落，看起来很孤单。',
+        choices: [
+          { label: 'A', text: '主动走过去，向他自我介绍，邀请他一起玩。', correct: true, feedback: '你太有爱心了！主动去认识新同学，让他感受到班级的温暖，是多么美好的举动。你的友好会让小杰很快融入大家，你们将成为好朋友！' },
+          { label: 'B', text: '远远看着他，好奇但不知道该不该去搭话。', correct: false, feedback: '新同学一个人在角落，心里一定很忐忑。如果大家都只是远观，他会很难融入集体。鼓起勇气走过去，一声"你好"就能改变一切！' },
+          { label: 'C', text: '告诉其他同学"别理他，我们不认识他"。', correct: false, feedback: '这样说会让新同学非常孤独和伤心，也会影响班级的团结氛围。每个人初来乍到都需要朋友，用包容的心接纳新同学，我们的班级才会更温暖！' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: '宽容大度',
+    icon: '&#x1F917;',
+    color: '#C5A3FF',
+    tagColor: '#8E44AD',
+    desc: '宽容待人展现大度',
+    questions: [
+      {
+        emoji: '&#x1F4E6;',
+        title: '弄坏的铅笔盒',
+        scenario: '好朋友小亮在玩耍时不小心把你最心爱的铅笔盒给摔坏了，他非常不安，一直在道歉。',
+        choices: [
+          { label: 'A', text: '大发脾气，要求他必须赔一个一模一样的。', correct: false, feedback: '小亮不是故意的，已经很内疚了。发脾气会伤害你们的友谊。东西坏了可以修，但朋友的心如果受伤了就难以弥补。宽容原谅，才是真正的好朋友！' },
+          { label: 'B', text: '对他说"没关系，下次小心点就好"，继续一起玩。', correct: true, feedback: '你真大方！宽容好朋友的无意之失，不计较，不生气，这就是宽容大度的体现。你的大度让小亮感动，你们的友谊会因此变得更加深厚！' },
+          { label: 'C', text: '有点难过，但告诉他"算了，不过下次要小心哦"。', correct: true, feedback: '你做得很好！感到难过是正常的，但选择宽容而不是斤斤计较，这说明你有一颗大度的心。温柔地提醒朋友，比生气更能让他记住！' }
+        ]
+      },
+      {
+        emoji: '&#x1F455;',
+        title: '洒在新衣服上的水',
+        scenario: '今天你穿了一件漂亮的新衣服，同学小芳不小心把水杯碰倒，水洒在了你的新衣服上，她慌张地一直道歉。',
+        choices: [
+          { label: 'A', text: '大声骂她，说她总是不小心，很讨厌。', correct: false, feedback: '小芳是不小心的，已经很难过了。用难听的话骂她，会深深伤害她，也让你自己的形象变差。新衣服洗一洗就干净了，友谊才是最重要的！' },
+          { label: 'B', text: '安慰她说"没关系，衣服洗一洗就好了"，帮她一起平静下来。', correct: true, feedback: '你真是个宽容大度的好孩子！不但原谅了小芳，还安慰了她，让她从慌张中平静下来。这种体贴和宽容，会让你拥有越来越多真心的朋友！' },
+          { label: 'C', text: '要求她赔你一件同款的新衣服。', correct: false, feedback: '小芳是无意的，要求她赔衣服会让她的家长也为难，你们的友谊也会受影响。宽容不是软弱，是一种智慧和大度，能让你的人际关系更加美好！' }
+        ]
+      },
+      {
+        emoji: '&#x1F3A8;',
+        title: '弄坏的手工作业',
+        scenario: '你花了两个小时辛苦做好了手工作业，正准备拿去学校。弟弟跑过来不小心把它弄坏了，他吓得大哭。',
+        choices: [
+          { label: 'A', text: '打弟弟，让他知道手工作业有多重要。', correct: false, feedback: '打弟弟不能修好作业，只会伤害他。弟弟是不小心的，你的愤怒可以理解，但用暴力解决问题永远不对。深呼吸一下，想想怎么解决才是最重要的！' },
+          { label: 'B', text: '气得去向妈妈告状，让妈妈批评弟弟。', correct: false, feedback: '去告状虽然解气，但作业还是坏的，弟弟也会因此更害怕你。与其告状，不如把精力放在解决问题上——想想能不能修好或者重新做？' },
+          { label: 'C', text: '深呼吸一下，抱抱大哭的弟弟说"没关系，我们一起重新做吧"。', correct: true, feedback: '这太感人了！你展现了非凡的宽容和大度！不但原谅了弟弟，还邀请他一起重做，把坏事变成了你们一起合作的美好回忆。这种胸怀值得所有人学习！' }
+        ]
+      }
+    ]
+  }
+];
+
+// ==================== STATE ====================
+let state = {
+  currentLevel: 0,
+  currentQuestion: 0,
+  levelStars: [0,0,0,0,0],
+  levelCompleted: [false,false,false,false,false],
+  currentLevelCorrect: 0,
+  answered: false
+};
+
+// ==================== BACKGROUND SHAPES ====================
+function createBg() {
+  const bg = document.getElementById('animBg');
+  const colors = ['#FFD93D','#6BCBEF','#FF6B6B','#95E1A3','#FFA94D','#C5A3FF'];
+  const sizes = [80,120,160,60,100,140,90,110];
+  for (let i = 0; i < 14; i++) {
+    const div = document.createElement('div');
+    div.className = 'bg-shape';
+    const s = sizes[i % sizes.length];
+    div.style.cssText = `
+      width:${s}px; height:${s}px;
+      background:${colors[i % colors.length]};
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-delay:${(i*1.1).toFixed(1)}s;
+      animation-duration:${13+i%4}s;
+      border-radius:${i%3===0?'50%':i%3===1?'30%':'20%'};
+    `;
+    bg.appendChild(div);
+  }
+}
+
+// ==================== SCREENS ====================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showWelcome() { showScreen('screenWelcome'); }
+function showMap() {
+  renderMap();
+  showScreen('screenMap');
+}
+
+function renderMap() {
+  const totalStars = state.levelStars.reduce((a,b)=>a+b,0);
+  const done = state.levelCompleted.filter(Boolean).length;
+  document.getElementById('statStars').textContent = '\u2B50 已获得 ' + totalStars + ' 颗星';
+  document.getElementById('statLevels').textContent = '\u1F3C6 完成 ' + done + ' / 5 个关卡';
+  document.getElementById('statLevels').textContent = '完成 ' + done + ' / 5 个关卡';
+
+  const grid = document.getElementById('levelsGrid');
+  grid.innerHTML = '';
+  LEVELS.forEach((lv, i) => {
+    const card = document.createElement('div');
+    card.className = 'level-card' + (state.levelCompleted[i] ? ' completed' : '');
+    card.onclick = () => startLevel(i);
+
+    let starsHtml = '';
+    for (let s = 0; s < 3; s++) {
+      starsHtml += `<span class="star ${s < state.levelStars[i] ? 'earned' : 'unearned'}">&#x2B50;</span>`;
+    }
+
+    card.innerHTML = `
+      ${state.levelCompleted[i] ? '<div class="card-badge">&#x2713;</div>' : ''}
+      <div style="display:flex;align-items:center;margin-bottom:6px;">
+        <span class="level-num-badge">${i+1}</span>
+        <span style="font-size:16px;font-weight:bold;color:${lv.color}">第${['一','二','三','四','五'][i]}关</span>
+      </div>
+      <div class="level-icon">${lv.icon}</div>
+      <div class="level-name">${lv.name}</div>
+      <div class="level-desc">${lv.desc}</div>
+      <div class="stars-row">${starsHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const allDone = state.levelCompleted.every(Boolean);
+  document.getElementById('btnViewResult').classList.toggle('hidden', !allDone);
+}
+
+// ==================== GAME ====================
+function startLevel(idx) {
+  state.currentLevel = idx;
+  state.currentQuestion = 0;
+  state.currentLevelCorrect = 0;
+  state.answered = false;
+  renderQuestion();
+  showScreen('screenGame');
+}
+
+function renderQuestion() {
+  const lv = LEVELS[state.currentLevel];
+  const q = lv.questions[state.currentQuestion];
+  const qNum = state.currentQuestion + 1;
+
+  document.getElementById('qBadge').innerHTML = '&#x1F4DD; 第 ' + qNum + ' / 3 题';
+  document.getElementById('progressBar').style.width = ((qNum-1)/3*100) + '%';
+
+  const tag = document.getElementById('valueTag');
+  tag.textContent = '【' + lv.name + '】';
+  tag.style.background = lv.tagColor;
+
+  document.getElementById('sceneEmoji').innerHTML = q.emoji;
+  document.getElementById('questionTitle').textContent = q.title;
+  document.getElementById('scenarioBox').textContent = q.scenario;
+
+  const container = document.getElementById('choicesContainer');
+  container.innerHTML = '';
+  q.choices.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-label">${choice.label}</span><span>${choice.text}</span>`;
+    btn.onclick = () => handleChoice(i, btn);
+    container.appendChild(btn);
+  });
+
+  state.answered = false;
+}
+
+function handleChoice(idx, btn) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const lv = LEVELS[state.currentLevel];
+  const q = lv.questions[state.currentQuestion];
+  const choice = q.choices[idx];
+  const isCorrect = choice.correct;
+
+  // Highlight all buttons
+  const allBtns = document.querySelectorAll('.choice-btn');
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (q.choices[i].correct) {
+      b.classList.add('correct');
+    }
+  });
+
+  if (!isCorrect) {
+    btn.classList.remove('correct');
+    btn.classList.add('wrong');
+  } else {
+    btn.classList.add('pulse');
+    if (isCorrect) state.currentLevelCorrect++;
+  }
+
+  if (isCorrect) {
+    state.currentLevelCorrect;
+    playCorrect();
+    spawnConfetti(20);
+  } else {
+    playWrong();
+  }
+
+  // Count star
+  if (isCorrect) {
+    // tracked in levelComplete
+  }
+
+  setTimeout(() => showFeedbackModal(isCorrect, choice.feedback), 600);
+}
+
+function showFeedbackModal(isCorrect, feedback) {
+  const modal = document.getElementById('feedbackModal');
+  document.getElementById('feedbackEmoji').textContent = isCorrect ? '\uD83C\uDF89' : '\uD83E\uDD14';
+  const title = document.getElementById('feedbackTitle');
+  title.textContent = isCorrect ? '太棒了！' : '下次加油！';
+  title.className = 'modal-title ' + (isCorrect ? 'correct-title' : 'wrong-title');
+  document.getElementById('feedbackText').textContent = feedback;
+
+  const isLast = state.currentQuestion === 2;
+  const nextBtn = document.getElementById('feedbackNextBtn');
+  nextBtn.innerHTML = isLast ? '&#x1F38A; 完成本关' : '&#x27A1;&#xFE0F; 下一题';
+
+  modal.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  document.getElementById('feedbackModal').classList.add('hidden');
+  const isLast = state.currentQuestion === 2;
+
+  if (isLast) {
+    // Update stars
+    const lv = LEVELS[state.currentLevel];
+    const q0 = lv.questions[0], q1 = lv.questions[1], q2 = lv.questions[2];
+    // Re-count: we count correct answers chosen
+    // stars = currentLevelCorrect (tracked as we went)
+    // But we need to recalculate since we track correctly
+    showLevelComplete();
+  } else {
+    state.currentQuestion++;
+    // Count correct only if answered correctly
+    renderQuestion();
+    document.getElementById('progressBar').style.width = ((state.currentQuestion)/3*100) + '%';
+  }
+}
+
+// We need to properly track stars per question
+// Let's override: track in state.levelQuestionResults
+// Actually, let me track via a results array in state
+// Re-approach: track per-question results
+
+function handleChoiceFixed() {} // placeholder, actual below
+
+// Reset and use proper tracking
+let questionResults = []; // per-level results
+
+function startLevelFixed(idx) {
+  state.currentLevel = idx;
+  state.currentQuestion = 0;
+  questionResults = [];
+  state.answered = false;
+  renderQuestion();
+  showScreen('screenGame');
+}
+
+// Override startLevel
+startLevel = function(idx) {
+  state.currentLevel = idx;
+  state.currentQuestion = 0;
+  questionResults = [];
+  state.answered = false;
+  renderQuestion();
+  showScreen('screenGame');
+};
+
+// Override handleChoice to track properly
+const _origHandleChoice = handleChoice;
+handleChoice = function(idx, btn) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const lv = LEVELS[state.currentLevel];
+  const q = lv.questions[state.currentQuestion];
+  const choice = q.choices[idx];
+  const isCorrect = choice.correct;
+
+  questionResults.push(isCorrect);
+
+  const allBtns = document.querySelectorAll('.choice-btn');
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (q.choices[i].correct) b.classList.add('correct');
+  });
+
+  if (!isCorrect) {
+    btn.classList.remove('correct');
+    btn.classList.add('wrong');
+  } else {
+    btn.classList.add('pulse');
+  }
+
+  if (isCorrect) {
+    playCorrect();
+    spawnConfetti(20);
+  } else {
+    playWrong();
+  }
+
+  setTimeout(() => showFeedbackModal(isCorrect, choice.feedback), 600);
+};
+
+function showLevelComplete() {
+  const correct = questionResults.filter(Boolean).length;
+  state.levelStars[state.currentLevel] = correct;
+  state.levelCompleted[state.currentLevel] = true;
+
+  document.getElementById('lcScore').textContent = correct + ' / 3';
+
+  let starsHtml = '';
+  for (let i = 0; i < 3; i++) {
+    const earned = i < correct;
+    starsHtml += `<span class="lc-star ${earned ? 'earned' : 'unearned'}">${earned ? '\u2B50' : '\u2606'}</span>`;
+  }
+  document.getElementById('lcStars').innerHTML = starsHtml;
+
+  let msg = '';
+  if (correct === 3) msg = '\uD83C\uDFC6 满分通关！你真是品德小达人！';
+  else if (correct === 2) msg = '\uD83D\uDC4F 不错！继续保持好品德！';
+  else if (correct === 1) msg = '\uD83D\uDCAA 还可以！多学习品德故事！';
+  else msg = '\uD83E\uDD14 再试试！每次都是成长的机会！';
+  document.getElementById('lcMsg').textContent = msg;
+
+  playLevelComplete();
+  spawnConfetti(60);
+
+  // Animate stars
+  setTimeout(() => {
+    document.querySelectorAll('.lc-star').forEach((s,i) => {
+      if (i < correct) setTimeout(() => s.style.animation = 'spinStar 0.8s ease', i*200);
+    });
+  }, 200);
+
+  document.getElementById('levelCompleteModal').classList.remove('hidden');
+}
+
+function returnToMap() {
+  document.getElementById('levelCompleteModal').classList.add('hidden');
+  showMap();
+}
+
+function showResult() {
+  const total = state.levelStars.reduce((a,b)=>a+b,0);
+
+  let emoji, title;
+  if (total >= 13) { emoji = '\uD83C\uDFC6'; title = '品德小标兵！'; }
+  else if (total >= 10) { emoji = '\u2B50'; title = '品德小达人！'; }
+  else if (total >= 6) { emoji = '\uD83D\uDCAA'; title = '继续加油！'; }
+  else { emoji = '\uD83C\uDF31'; title = '品德在成长！'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultScore').textContent = '你一共获得了 ' + total + ' / 15 颗星';
+
+  const badgesGrid = document.getElementById('badgesGrid');
+  badgesGrid.innerHTML = '';
+  LEVELS.forEach((lv, i) => {
+    const stars = state.levelStars[i];
+    const earned = stars > 0;
+    let starsHtml = '';
+    for (let s = 0; s < 3; s++) {
+      starsHtml += `<span style="font-size:14px">${s<stars?'\u2B50':'\u2606'}</span>`;
+    }
+    const card = document.createElement('div');
+    card.className = 'badge-card ' + (earned ? 'earned' : 'unearned');
+    card.innerHTML = `
+      <div class="badge-icon">${lv.icon}</div>
+      <div class="badge-name">${lv.name}</div>
+      <div class="badge-stars">${starsHtml}</div>
+    `;
+    badgesGrid.appendChild(card);
+  });
+
+  playPerfect();
+  spawnConfetti(150);
+  showScreen('screenResult');
+}
+
+function restartGame() {
+  state = {
+    currentLevel: 0, currentQuestion: 0,
+    levelStars: [0,0,0,0,0],
+    levelCompleted: [false,false,false,false,false],
+    currentLevelCorrect: 0, answered: false
+  };
+  questionResults = [];
+  showMap();
+}
+
+// ==================== AUDIO ====================
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  return audioCtx;
+}
+function playTone(freq, type, start, duration, vol) {
+  const ctx = getAudio(); if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol||0.3, ctx.currentTime+start);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+start+duration);
+    osc.start(ctx.currentTime+start);
+    osc.stop(ctx.currentTime+start+duration);
+  } catch(e) {}
+}
+function playCorrect() {
+  playTone(261.6,'sine',0,0.15,0.3);
+  playTone(329.6,'sine',0.15,0.15,0.3);
+  playTone(392,'sine',0.3,0.2,0.3);
+}
+function playWrong() {
+  playTone(220,'triangle',0,0.2,0.25);
+  playTone(196,'triangle',0.25,0.3,0.25);
+}
+function playLevelComplete() {
+  [261.6,293.7,329.6,349.2,392,440].forEach((f,i)=>playTone(f,'sine',i*0.12,0.2,0.25));
+}
+function playPerfect() {
+  [261.6,329.6,392,523.3].forEach((f,i)=>playTone(f,'sine',i*0.15,0.4,0.3));
+}
+
+// ==================== CONFETTI ====================
+function spawnConfetti(count) {
+  const colors = ['#FFD93D','#6BCBEF','#FF6B6B','#95E1A3','#FFA94D','#C5A3FF','#FF4757','#2ecc71'];
+  const container = document.getElementById('confettiContainer');
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const size = 8 + Math.random()*10;
+    const dur = 2 + Math.random()*2;
+    piece.style.cssText = `
+      left:${Math.random()*100}vw;
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'3px'};
+      animation-duration:${dur.toFixed(1)}s;
+      animation-delay:${(Math.random()*0.5).toFixed(2)}s;
+    `;
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), (dur+1)*1000);
+  }
+}
+
+// ==================== INIT ====================
+createBg();
+renderMap(); // pre-render map
+</script>
+</body>
+</html>
